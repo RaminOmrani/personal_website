@@ -76,8 +76,8 @@ function CaseStudy({ p, next, onOpen }: { p: Project; next: Project; onOpen: (sl
         </div>
         <div className="case-actions">
           {p.link && (
-            <a className="btn btn--ghost btn--sm" href={p.link.href} target="_blank" rel="noopener" aria-label={t(`${p.name}: مشاهدهٔ نسخهٔ زنده`, `${p.name}: view the live site`)}>
-              <span className="hide-sm">{t('مشاهدهٔ نسخهٔ زنده', 'View live site')}</span>
+            <a className="btn btn--ghost btn--sm" href={p.link.href} target="_blank" rel="noopener" aria-label={p.link.text ? `${p.name}: ${p.link.text}` : t(`${p.name}: مشاهدهٔ نسخهٔ زنده`, `${p.name}: view the live site`)}>
+              <span className="hide-sm">{p.link.text ?? t('مشاهدهٔ نسخهٔ زنده', 'View live site')}</span>
               <Icon name="external" size={16} />
             </a>
           )}
@@ -89,7 +89,7 @@ function CaseStudy({ p, next, onOpen }: { p: Project; next: Project; onOpen: (sl
 
       <div className="case-hero">
         {p.cover.desktop && (
-          <Browser src={p.cover.desktop} alt={`${p.name} — ${t('نسخهٔ دسکتاپ', 'desktop version')}`} url={p.link?.label} className="case-browser" eager />
+          <Browser src={p.cover.desktop} alt={`${p.name} — ${t('نسخهٔ دسکتاپ', 'desktop version')}`} url={p.link?.text ? undefined : p.link?.label} className="case-browser" eager />
         )}
         {p.live === 'telegram' ? (
           <Phone className="case-phone">

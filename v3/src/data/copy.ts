@@ -91,8 +91,8 @@ const src = {
     eyebrow: l('نمونه‌کارها', 'Selected work'),
     title: l('هر کدام یک {داستان واقعی}', 'Every one a {true story}'),
     text: l(
-      'روی هر پروژه بزنید تا از مشکل اول تا آخرین صفحه‌اش را ببینید. همه همین حالا در حال استفاده‌اند.',
-      'Open any project to follow it from the first problem to the last screen. Every one of them is in use right now.',
+      'روی هر پروژه بزنید تا از مشکل اول تا آخرین صفحه‌اش را ببینید؛ از سامانه‌های فعال تا محصول در حال توسعه و پژوهش.',
+      'Open any project to follow it from the first problem to the last screen: live systems, products in development and research.',
     ),
     open: l('دیدن داستان پروژه', 'Read the project story'),
   },

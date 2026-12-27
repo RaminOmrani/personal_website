@@ -7,15 +7,15 @@
 </div>
 
 Read this file first, then `DEPLOY.md` (deploy guide, Persian) and `README.md` (feature tour, Persian).
-Last updated: 2026-11-08.
+Last updated: 2026-12-27.
 
 ---
 
 ## 1. Rules that matter most
 
 1. **Answer the owner in English and Persian.** Ramin speaks Persian and asked for every answer in both languages, because they are learning English but need Persian to understand fully. Write the English section, then the same content in Persian.
-2. **The logo is not approved yet.** The logo currently in the repo (the arch with «ر», see §8) is a proposal. Don't build on it as final, and don't tell the owner to deploy before a logo is picked (see rule 3).
-3. **Don't ask the owner to run `setup-server.sh --update` until the logo is approved.** The release package in `release/` contains the unapproved logo. Urgent live fixes have been done as small, targeted commands instead (§6).
+2. **The new logo is not approved yet.** The proposal (the arch with «ر», see §8) lives only in `brand/`. The sites, the app and the release package use the older logo that is already live. Don't apply the proposal or build on it as final until the owner picks it.
+3. **The release package is safe to deploy** as far as the logo goes: since 2026-12-27 it ships the live logo. Before asking the owner to run `setup-server.sh --update`, check §9 for anything that still waits on them.
 4. **Approval before applying design changes.** For anything visual (logo, identity, big layout changes), show options or mockups first, then apply only what the owner approves.
 5. **Never ask for SSH passwords, keys or other secrets.** Give the owner exact commands to run on the server; they paste the output back. Never commit secrets.
 6. **Keep the Enamad code on the homepage exactly as issued** (`chooser/index.html`: the `<meta name="enamad">` tag and the trust-seal `<a><img>` in the footer), and keep `chooser/14167236.txt`.
@@ -50,6 +50,17 @@ One domain, a few versions of the same portfolio. Visitors choose on their first
 | `/.well-known/assetlinks.json`, `/app-links.json` | Generated from `deploy/android.json` at build time (§9, Bazaar). | `scripts/build-site.mjs` |
 
 Each version's footer links back to `/?choose` and shows the Enamad seal.
+
+**Projects shown (12, the same in every version, fa and en):** Zehne Sabz, Dongi, Omran Torbat, Doping Shimi, the accounting AI assistant, Millionaire CRM, the food ordering kiosk, Millionaire support with «Mili», ForwardBot, Zistino, the Millionaire super app, and the COVID-19 forecasting research. When you add or change one, do it in all three data files: `v3/src/data/projects.ts` (the app reads it too), `v2/src/data/projects.ts` and `src/content.ts`. Images go in `v3/public/work` and `v2/public/work` (1280×800 and 540×1169), logos in `public/logos` of each (160×160), and v1 covers in `public/projects` (1440×900). A link that isn't the live product (a paper, a repository) needs its own button text: `link.text` in v2/v3, `linkText` in v1.
+
+What the entries must keep saying, because it is the truth:
+- **Omran Torbat:** `omrantorbat.ir` didn't resolve on 2026-12-27, so there is no link and no claim that it's in use. The map in the screenshots is drawn from open street data.
+- **Accounting AI assistant:** still in development. Its private repository is confidential, so text and numbers come only from the public `accounting-llm-assistant` repo; the screens show sample data.
+- **Kiosk:** the restaurant isn't named (the screens say «فست‌فود نمونه»). Only the Saman Kish reader was tested on a real device.
+- **Zistino:** the owner completed the backend and panel; the first version and the mobile apps are by an earlier developer.
+- **COVID-19 research:** the numbers in the papers come from confidential data, and the public code runs on synthetic data.
+
+Left out because there's no product code yet: QuickPay, the Moadian tax project and the Yaser Telegram bot site.
 
 ---
 
@@ -99,12 +110,12 @@ npm run serve:site                              # serves ./site on http://localh
 - **Site files:** `/var/www/raminomrani.ir`. **Nginx:** `/etc/nginx/sites-available/raminomrani.ir.conf`, enabled as `/etc/nginx/sites-enabled/zz-raminomrani.ir.conf`.
 - **Install/update:** `sudo bash /root/raminomrani-site/setup-server.sh --update`. It downloads the package, replaces the site files (keeping `.well-known/` and `downloads/`), rewrites the Nginx config (HTTPS when a certificate exists; restores the old file if `nginx -t` fails) and reloads Nginx. First install and the other options are in `DEPLOY.md` §4.
 
-**What is live now differs from the repo.** The live site is a package built before the logo proposal (commit `55ea562` or earlier), plus these hand-made changes:
+**What is live now differs from the repo.** The live site is an older package (commit `55ea562` or earlier), plus these hand-made changes:
 1. `<meta name="enamad" content="14167236" />` added after `<meta charset>` in `/var/www/raminomrani.ir/index.html`.
 2. An empty `/var/www/raminomrani.ir/14167236.txt` (Enamad domain check).
 3. The Enamad trust seal in the homepage footer, added with a small Python edit (backup in `/root/index.html.before-enamad`). The owner was given this command; check with `curl -s https://raminomrani.ir/ | grep -c trustseal.enamad.ir` (prints `1` if it's there).
 
-Not live yet (in the repo only): the new logo proposal, the privacy page, `assetlinks.json` and `app-links.json`, store links in the app and chooser, and the Enamad seal in the v1, v2 and v3 footers. All of it arrives with the next `--update`, which waits on the logo decision.
+Not live yet (in the repo only): the five new projects (and Dongi in v2, Dongi and ForwardBot in v1), the privacy page, `assetlinks.json` and `app-links.json`, store links in the app and chooser, and the Enamad seal in the v1, v2 and v3 footers. All of it arrives with the next `--update`, which also brings the Enamad tag, file and seal, so the hand-made changes above aren't lost.
 
 **Planned:** a second VPS inside Iran (ParsPack irHybrid XSSD-02, Ubuntu 24.04) for Ramin's Iran-facing sites: this portfolio and two client projects, Zehne Sabz (Next.js + API + Prisma + Postgres) and Doping Shimi (Next.js + Prisma + Postgres, videos on Arvan VOD), with up to about 10 more later. Not bought yet. When the owner sends the IP: set up a multi-site server (Nginx, PM2, PostgreSQL, HTTPS, backups, memory limits) and move those sites over. Keep Telegram bots and services that need foreign APIs on the foreign server. GitHub, npm and Docker Hub can be slow or blocked from Iran; plan for mirrors or uploading builds.
 
@@ -136,20 +147,22 @@ When the site moves to another server, only the two A records change.
 ## 8. Brand and logo status
 
 - **Live today:** an older mark, a white «ر» inside a golden pointed arch on a lapis tile.
-- **In the repo (proposal):** the `brand/` kit. A two-centred Persian pointed arch ("Omrani" suggests builder), a reed-pen «ر» for Ramin, a turquoise glow in the doorway, on a lapis squircle. Palette: lapis `#1F52D6`, dark lapis `#173FA8`, turquoise `#0E9AA7`, saffron `#E9A23B`, gold `#F3C46E`, ink `#0F1B2D`, paper `#F6F4EF`. Fonts: Estedad (name, headings), Vazirmatn (text), Inter Tight (Latin). It is already applied across the sites, app icons, store images and favicons in the repo.
+- **In the repo (proposal):** the `brand/` kit. A two-centred Persian pointed arch ("Omrani" suggests builder), a reed-pen «ر» for Ramin, a turquoise glow in the doorway, on a lapis squircle. Palette: lapis `#1F52D6`, dark lapis `#173FA8`, turquoise `#0E9AA7`, saffron `#E9A23B`, gold `#F3C46E`, ink `#0F1B2D`, paper `#F6F4EF`. Fonts: Estedad (name, headings), Vazirmatn (text), Inter Tight (Latin). It was applied across the sites, app icons and favicons in `6853eb4` and taken out again on 2026-12-27 (commit "Keep the live logo in everything the release ships"). The store images in `store/` still show it.
 - **Owner's feedback:** a lone «ر» doesn't say "Ramin Omrani" enough; the owner wants more of the name in it. A second round of 10 very different concepts (some with an AI/tech feel) was shown as images; the owner felt they weren't unique enough and asked for a neutral prompt to try other AI image tools. **Nothing has been chosen.** The owner may come back with a design made elsewhere.
-- **When a logo is approved:** redraw it as clean vectors (extend `brand/tools/geometry.mjs` and `build.mjs`), rebuild the kit, then run `brand/tools/apply.mjs`, `app` icons (`cd app && npm run icons`), the store images (`node store/make-store.mjs` after `cd app && npm run build`), the version screenshots in `chooser/shots/` and the OG image if the logo appears there, and the logo inside the v2 and v3 headers and footers (`v3/src/ui/Logo.tsx`, `v2/public/brand-mark.svg`). Rebuild the package, push, and only then ask the owner to run `--update`.
+- **If this proposal is approved as it is:** revert the commit named above, then rebuild the images and the package. If another design is chosen, follow the next point.
+- **When a new logo is approved:** redraw it as clean vectors (extend `brand/tools/geometry.mjs` and `build.mjs`), rebuild the kit, then run `brand/tools/apply.mjs`, `app` icons (`cd app && npm run icons`), the store images (`node store/make-store.mjs` after `cd app && npm run build`), the version screenshots in `chooser/shots/` and the OG image if the logo appears there, and the logo inside the v2 and v3 headers and footers (`v3/src/ui/Logo.tsx`, `v2/public/brand-mark.svg`). Rebuild the package, push, and only then ask the owner to run `--update`.
 
 ---
 
 ## 9. Open tasks, most urgent first
 
-1. **Logo decision** (§8). Blocks the next full deploy.
-2. **Full deploy** after approval: rebuild the package, push, owner runs `--update`, then check the live site (all versions, fa/en, phone and desktop, the Enamad seal, `/privacy/`, `/.well-known/assetlinks.json`).
-3. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
-4. **Confirm the `payamak` CNAME** resolves and the panel opens.
-5. **Iran VPS and migration** (§6), once it's bought.
-6. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
+1. **Permission for the new projects.** The v2 and v3 footers say every project is shown with the client's permission. The owner was asked on 2026-12-27 to confirm this for Omran Torbat, the accounting AI assistant (Millionaire), the kiosk and Zistino; remove any that isn't cleared before deploying.
+2. **Full deploy:** once that's confirmed, the owner runs `--update`. Then check the live site (all versions, fa/en, phone and desktop, the Enamad seal, `/privacy/`, `/.well-known/assetlinks.json`).
+3. **Logo decision** (§8). It no longer blocks deploying, but the store images in `store/` need the final logo before publishing.
+4. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
+5. **Confirm the `payamak` CNAME** resolves and the panel opens.
+6. **Iran VPS and migration** (§6), once it's bought.
+7. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
 
 ---
 
@@ -175,3 +188,4 @@ When the site moves to another server, only the two A records change.
 - **2026-10-01:** logo system proposal (`brand/`), Cafe Bazaar prep (privacy page, assetlinks, store listing). The owner was asked not to deploy until a logo is approved.
 - **2026-10-06 to 10-10:** DNS table in `DEPLOY.md`, Enamad verification and trust seal, info@ mailbox through ImprovMX, Melli Payamak subdomain.
 - **2026-11-08:** this handoff guide and `scripts/serve-site.mjs`.
+- **2026-12-27:** five projects added to every version (Omran Torbat, the accounting AI assistant, the kiosk, Zistino, the COVID-19 research), Dongi added to v2, Dongi and ForwardBot to v1; the release went back to the live logo so it can be deployed.

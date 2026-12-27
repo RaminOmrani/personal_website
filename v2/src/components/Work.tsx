@@ -69,7 +69,7 @@ function CardVisual({ p }: { p: Project }) {
   if (p.live === 'telegram') {
     return (
       <div className="card-visual card-visual--bot">
-        {p.cover.desktop && <Browser src={p.cover.desktop} alt={t(`سایت ${p.name}`, `${p.name} website`)} url={p.link?.label} className="card-browser" />}
+        {p.cover.desktop && <Browser src={p.cover.desktop} alt={t(`سایت ${p.name}`, `${p.name} website`)} url={p.link?.text ? undefined : p.link?.label} className="card-browser" />}
         <Phone className="card-phone">
           <TelegramChat compact />
         </Phone>
@@ -78,7 +78,7 @@ function CardVisual({ p }: { p: Project }) {
   }
   return (
     <div className="card-visual">
-      {p.cover.desktop && <Browser src={p.cover.desktop} alt={`${p.name} — ${t('نسخهٔ دسکتاپ', 'desktop version')}`} url={p.link?.label} className="card-browser" />}
+      {p.cover.desktop && <Browser src={p.cover.desktop} alt={`${p.name} — ${t('نسخهٔ دسکتاپ', 'desktop version')}`} url={p.link?.text ? undefined : p.link?.label} className="card-browser" />}
       {p.cover.phone && <Phone src={p.cover.phone} alt={`${p.name} — ${t('نسخهٔ موبایل', 'mobile version')}`} className="card-phone" />}
     </div>
   );
@@ -141,6 +141,9 @@ export function Work({ onOpen }: { onOpen: (slug: string) => void }) {
   const [filter, setFilter] = useState<Filter>('all');
   const all = loc(projects);
   const list = filter === 'all' ? all : all.filter((p) => p.categories.includes(filter));
+  // the first of all projects gets the full row, and so does a last card that would sit alone
+  const lead = filter === 'all' ? 1 : 0;
+  const featured = (i: number) => i < lead || (i > 0 && i === list.length - 1 && (list.length - lead) % 2 === 1);
   return (
     <section className="section" id="work">
       <div className="container">
@@ -158,7 +161,7 @@ export function Work({ onOpen }: { onOpen: (slug: string) => void }) {
           <div className="cards">
             <AnimatePresence mode="popLayout" initial={false}>
               {list.map((p, i) => (
-                <ProjectCard key={p.slug} p={p} featured={filter === 'all' && i === 0} onOpen={onOpen} />
+                <ProjectCard key={p.slug} p={p} featured={featured(i)} onOpen={onOpen} />
               ))}
             </AnimatePresence>
           </div>

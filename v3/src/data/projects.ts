@@ -56,7 +56,8 @@ export interface Project {
   color: string;
   /** Soft background tint for the card */
   tint: string;
-  link?: { href: string; label: string };
+  /** `text` is the button's label when the link isn't the live product (a paper, a repository). */
+  link?: { href: string; label: string; text?: string };
   cover: { desktop?: string; phone?: string };
   summary: string;
   problem: string;
@@ -194,6 +195,58 @@ const projectSrc: Src<Project>[] = [
     role: l('ایده، طراحی تجربهٔ کاربری، برنامه‌نویسی کامل و صفحهٔ معرفی', 'Idea, UX design, full development and the landing page'),
   },
   {
+    slug: 'omrantorbat',
+    name: l('عمران تربت', 'Omran Torbat'),
+    client: l('معاونت شهرسازی و عمران شهرداری تربت حیدریه', 'Torbat-e Heydarieh Municipality, Urban Planning and Civil Works'),
+    categories: ['site', 'app', 'panel'],
+    kind: l('سامانهٔ گزارش‌های شهروندی', 'Citizen reporting system'),
+    pitch: l(
+      'شهروند چاله را روی نقشه نشان می‌دهد و تا پایان تعمیر با کد پیگیری دنبالش می‌کند؛ مدیر هم نقشهٔ خرابی‌های شهر را زنده می‌بیند.',
+      'Citizens pin a pothole on the map and follow it by tracking code until it’s fixed, while managers see a live map of the city’s problems.',
+    ),
+    year: l('۱۴۰۵', '2026'),
+    logo: 'logos/omran.png',
+    color: '#14532D',
+    tint: '#E8F1EA',
+    cover: { desktop: w('omran-dashboard'), phone: w('omran-m-submit') },
+    summary: l(
+      'سامانه‌ای برای ثبت و پیگیری مشکلات معابر شهر: شهروند با شمارهٔ موبایل وارد می‌شود، محل را روی نقشه مشخص می‌کند و عکس، فیلم یا پیام صوتی می‌فرستد. گزارش به ناظر و واحد اجرایی می‌رسد و هر مرحله به شهروند پیامک می‌شود.',
+      'A system for reporting and tracking street problems. Citizens sign in with their mobile number, mark the spot on a map and send photos, video or a voice message. The report goes to a supervisor and the works unit, and the citizen gets an SMS at each stage.',
+    ),
+    problem: l(
+      'گزارش‌های تلفنی و حضوری نشانی دقیق و عکس نداشتند، یک خرابی چند بار ثبت می‌شد و شهروند نمی‌دانست کارش به کجا رسیده است.',
+      'Reports made by phone or in person come without an exact location or a photo, the same damage gets logged several times, and citizens can’t tell what happened to their request.',
+    ),
+    solution: l(
+      'یک گردش کار شش‌مرحله‌ای ساختم با سه پنل جدا برای شهروند، ناظر و مدیر. گزارش‌های مشابه تا شعاع ۵۰ متر یکی می‌شوند، محدودهٔ خدمات روی نقشه کنترل می‌شود و اگر شهروند در نظرسنجی پایانی ناراضی باشد، پرونده دوباره باز می‌شود.',
+      'I built a six-step workflow with separate portals for citizens, supervisors and managers. Similar reports within 50 metres are merged, the service area is enforced on the map, and a poor score in the closing survey reopens the case.',
+    ),
+    facts: [
+      { value: l('۶ مرحله', '6 steps'), label: l('از ثبت گزارش تا نظرسنجی', 'From report to survey') },
+      { value: l('۳ پنل', '3 portals'), label: l('شهروند، ناظر و مدیر', 'Citizen, supervisor and manager') },
+      { value: l('۵۰ متر', '50 metres'), label: l('شعاع تشخیص گزارش تکراری', 'Radius for spotting duplicates') },
+    ],
+    features: [
+      { icon: 'search', title: l('محل دقیق روی نقشه', 'The exact spot on a map'), text: l('با موقعیت گوشی یا انتخاب دستی؛ فقط داخل محدودهٔ خدمات شهرداری.', 'From the phone’s location or by hand, and only inside the municipality’s service area.') },
+      { icon: 'mic', title: l('عکس، فیلم و صدا', 'Photo, video and voice'), text: l('شهروند می‌تواند به‌جای نوشتن، مشکل را ضبط کند و بفرستد.', 'Citizens can record the problem instead of typing it out.') },
+      { icon: 'sms', title: l('پیامک در چهار مرحله', 'SMS at four stages'), text: l('ثبت، ارجاع، اعتبار و پایان کار؛ پیامک ناموفق خودکار دوباره فرستاده می‌شود.', 'Received, referred, budgeted and finished; a failed message is retried automatically.') },
+      { icon: 'chart', title: l('نقشهٔ حرارتی', 'Heatmap'), text: l('تمرکز خرابی‌ها در شهر و عملکرد هر واحد در یک نگاه.', 'Where problems cluster across the city, and how each unit is doing, at a glance.') },
+      { icon: 'trophy', title: l('نظرسنجی ستاره‌ای', 'Star survey'), text: l('امتیاز یک یا دو ستاره پرونده را دوباره باز می‌کند.', 'One or two stars puts the case back in progress.') },
+      { icon: 'excel', title: l('اکسل و برگهٔ کار', 'Excel and work orders'), text: l('خروجی با تاریخ شمسی و دستور کار A4 با کد QR برای اکیپ اجرایی.', 'Exports with Persian dates, and a printable A4 work order with a QR code for the crew.') },
+      { icon: 'phone', title: l('نصب روی گوشی', 'Installs on phones'), text: l('مثل یک اپلیکیشن، بدون نیاز به فروشگاه.', 'Like an app, with no store needed.') },
+      { icon: 'layers', title: l('آمادهٔ شهرهای دیگر', 'Ready for other cities'), text: l('نام، نقشه و واحدها تنظیم‌پذیرند و برای شهرداری دیگر هم به کار می‌آیند.', 'Name, map and units are configurable, so another municipality can use it too.') },
+    ],
+    screens: [
+      { src: w('omran-dashboard'), caption: l('داشبورد مدیر با نقشهٔ حرارتی', 'Manager’s dashboard with the heatmap'), device: 'desktop' },
+      { src: w('omran-m-submit'), caption: l('انتخاب محل روی گوشی', 'Choosing the spot on a phone'), device: 'phone' },
+      { src: w('omran-submit'), caption: l('فرم ثبت گزارش', 'The report form'), device: 'desktop' },
+      { src: w('omran-m-track'), caption: l('پیگیری روی گوشی', 'Tracking on a phone'), device: 'phone' },
+      { src: w('omran-track'), caption: l('شش مرحلهٔ پیگیری و تاریخچه', 'The six tracking steps and history'), device: 'desktop' },
+    ],
+    stack: ['FastAPI', 'PostgreSQL / PostGIS', 'SQLAlchemy', 'JavaScript', 'Tailwind', 'Leaflet', 'PWA', 'Docker'],
+    role: l('طراحی و برنامه‌نویسی کامل سامانه', 'Full design and development'),
+  },
+  {
     slug: 'dopingshimi',
     name: l('دوپینگ شیمی', 'Doping Shimi'),
     client: l('استاد جواد پرتویی، مدرس شیمی کنکور', 'Javad Partovi, chemistry teacher for Iran’s university entrance exam (konkur)'),
@@ -248,6 +301,56 @@ const projectSrc: Src<Project>[] = [
     role: l('طراحی، برنامه‌نویسی کامل و راه‌اندازی روی سرور', 'Design, full development and server deployment'),
   },
   {
+    slug: 'aiassistant',
+    name: l('دستیار هوشمند حسابداری', 'Accounting AI Assistant'),
+    client: l('گروه نرم‌افزاری میلیونر', 'Millionaire Software Group'),
+    categories: ['bot', 'panel'],
+    kind: l('گفت‌وگو با حسابداری + خواندن فاکتور', 'Chat with your books + invoice reading'),
+    pitch: l(
+      'مدیر به فارسی می‌پرسد «این ماه چقدر فروختیم؟» و جواب را با جدول و نمودار، از روی حسابداری خودش می‌گیرد.',
+      'A manager asks “how much did we sell this month?” in Persian and gets the answer from their own books, with a table and a chart.',
+    ),
+    year: l('۱۴۰۵', '2026'),
+    logo: 'logos/ai-assistant.svg',
+    color: '#1E3A6E',
+    tint: '#EAF0FA',
+    link: { href: 'https://github.com/RaminOmrani/accounting-llm-assistant', label: 'github.com/RaminOmrani', text: l('نسخهٔ متن‌باز در گیتهاب', 'Open-source version on GitHub') },
+    cover: { desktop: w('ai-chat'), phone: w('ai-m-chat') },
+    summary: l(
+      'دستیاری که به سؤال‌های مالی به زبان ساده جواب می‌دهد، خلاصهٔ صبحگاهی می‌سازد و فاکتور را از روی عکس می‌خواند. محصول هنوز در حال توسعه است؛ یک نسخهٔ متن‌باز با دادهٔ ساختگی هم از همین طراحی منتشر کرده‌ام.',
+      'An assistant that answers financial questions in plain language, writes a morning brief and reads invoices from photos. The product is still in development; I’ve also published an open-source version of the design that runs on synthetic data.',
+    ),
+    problem: l(
+      'مدل زبانی اگر آزاد باشد می‌تواند عدد اشتباه بسازد یا کوئری خطرناک بنویسد. در حسابداری هیچ‌کدام قابل قبول نیست.',
+      'Left to itself, a language model can make up numbers or write a dangerous query. In accounting, neither is acceptable.',
+    ),
+    solution: l(
+      'مدل در درجهٔ اول از میان عملیات ازپیش‌بررسی‌شده انتخاب می‌کند. اگر لازم شد خودش SQL بنویسد، کوئری از نظر ساختار بررسی می‌شود و فقط با اتصال خواندنی اجرا می‌شود. فاکتوری که از عکس خوانده شده هم تا تأیید یک نفر ثبت نمی‌شود.',
+      'The model first picks from operations that have already been reviewed. If it has to write SQL itself, the query’s structure is checked and it runs only on a read-only connection. An invoice read from a photo isn’t booked until a person confirms it.',
+    ),
+    facts: [
+      { value: l('۸ ابزار', '8 tools'), label: l('ازپیش‌بررسی‌شده در نسخهٔ متن‌باز', 'Pre-reviewed, in the open-source version') },
+      { value: l('۳۲ سؤال', '32 questions'), label: l('برای سنجش دقت مدل‌ها', 'For measuring how accurate a model is') },
+      { value: l('فقط خواندنی', 'Read-only'), label: l('اتصال دیتابیس هنگام پرسش', 'Database connection for questions') },
+    ],
+    features: [
+      { icon: 'chat', title: l('پرسش به فارسی', 'Questions in Persian'), text: l('فروش، بدهی مشتری یا فاکتور سررسیدشده؛ با همان جمله‌ای که از حسابدار می‌پرسید.', 'Sales, customer balances or overdue invoices, asked the way you’d ask your accountant.') },
+      { icon: 'chart', title: l('جواب با جدول و نمودار', 'Answers with tables and charts'), text: l('عددها از خود دیتابیس می‌آیند، نه از حافظهٔ مدل.', 'The numbers come from the database, not from the model’s memory.') },
+      { icon: 'sparkle', title: l('خلاصهٔ صبحگاهی', 'Morning brief'), text: l('فروش دیروز، جمع ماه و کالاها و مشتریان برتر، اول صبح در یک صفحه.', 'Yesterday’s sales, the month so far, and the top products and customers, on one page each morning.') },
+      { icon: 'pen', title: l('خواندن فاکتور از عکس', 'Invoices from photos'), text: l('جمع‌ها و مالیات کنترل می‌شود و پیش‌نویس برای تأیید می‌ماند.', 'Totals and tax are checked, and the draft waits for approval.') },
+      { icon: 'shield', title: l('محافظ SQL', 'SQL guard'), text: l('فقط یک SELECT، فقط روی نماهای مجاز و با سقف تعداد ردیف.', 'One SELECT only, on approved views only, with a cap on rows.') },
+      { icon: 'code', title: l('ثبت هزینه و سرعت', 'Cost and speed logged'), text: l('هر درخواست با هزینه و زمان پاسخش ثبت می‌شود تا بشود مدل‌ها را مقایسه کرد.', 'Each request is logged with its cost and response time, so models can be compared.') },
+    ],
+    screens: [
+      { src: w('ai-chat'), caption: l('جواب با جدول و نمودار (دادهٔ نمونه)', 'An answer with a table and chart (sample data)'), device: 'desktop' },
+      { src: w('ai-m-chat'), caption: l('گفت‌وگو روی گوشی', 'The chat on a phone'), device: 'phone' },
+      { src: w('ai-brief'), caption: l('خلاصهٔ صبحگاهی (دادهٔ نمونه)', 'The morning brief (sample data)'), device: 'desktop' },
+      { src: w('ai-m-welcome'), caption: l('صفحهٔ شروع روی گوشی', 'The start screen on a phone'), device: 'phone' },
+    ],
+    stack: ['FastAPI', 'React', 'TypeScript', 'SQL Server', 'LLM', 'Vision LLM', 'pytest'],
+    role: l('طراحی و توسعهٔ دستیار، و نسخهٔ متن‌باز آن', 'Design and development of the assistant and its open-source version'),
+  },
+  {
     slug: 'crm',
     name: l('CRM میلیونر', 'Millionaire CRM'),
     client: l('گروه نرم‌افزاری میلیونر', 'Millionaire Software Group'),
@@ -298,6 +401,58 @@ const projectSrc: Src<Project>[] = [
     ],
     stack: ['FastAPI', 'Python', 'SQL Server', 'SQLAlchemy', 'JavaScript', 'Tailwind', 'pytest'],
     role: l('طراحی و برنامه‌نویسی کامل، از دیتابیس تا رابط کاربری', 'Full design and development, from the database to the interface'),
+  },
+  {
+    slug: 'kiosk',
+    name: l('کیوسک سفارش غذا', 'Food Ordering Kiosk'),
+    client: l('یک مجموعهٔ فست‌فود', 'A fast-food restaurant'),
+    categories: ['app', 'panel'],
+    kind: l('کیوسک لمسی + پنل مدیریت', 'Touch kiosk + admin panel'),
+    pitch: l(
+      'مشتری خودش سفارش می‌دهد و کارت می‌کشد؛ فاکتور و سند حسابداری خودکار ثبت می‌شود.',
+      'Customers order and pay by card themselves; the invoice and the accounting entry are written automatically.',
+    ),
+    year: l('۱۴۰۵', '2026'),
+    logo: 'logos/kiosk.png',
+    color: '#C81E1E',
+    tint: '#FDF0E6',
+    cover: { desktop: w('kiosk-menu'), phone: w('kiosk-m-cart') },
+    summary: l(
+      'یک کیوسک سفارش‌گیری لمسی برای فست‌فود که مستقیم به نرم‌افزار حسابداری میلیونر و کارتخوان بانکی وصل است. مشتری منو را می‌بیند، سفارشش را شخصی می‌کند، پرداخت می‌کند و شمارهٔ نوبت می‌گیرد.',
+      'A touch ordering kiosk for a fast-food restaurant, connected directly to Millionaire accounting software and the bank card reader. Customers browse the menu, customise their order, pay and get a queue number.',
+    ),
+    problem: l(
+      'وقتی پول از کارت مشتری کم شده، سفارش نباید گم شود یا دو بار ثبت شود؛ حتی اگر همان لحظه ارتباط با حسابداری قطع باشد.',
+      'Once a customer’s card has been charged, the order must never be lost or booked twice, even if the accounting connection is down at that moment.',
+    ),
+    solution: l(
+      'منو روی خود کیوسک نگه داشته می‌شود و سفارش پرداخت‌شده در صفی محلی می‌ماند تا دقیقاً یک بار در حسابداری ثبت شود. برای کارتخوان‌ها و حسابداری هم پل‌های جداگانه‌ای نوشتم که در پس‌زمینهٔ ویندوز کار می‌کنند.',
+      'The menu is kept on the kiosk itself, and paid orders wait in a local queue until they’re booked in accounting exactly once. I wrote separate bridges for the card readers and the accounting system that run in the background on Windows.',
+    ),
+    facts: [
+      { value: l('دقیقاً یک بار', 'Exactly once'), label: l('ثبت هر سفارش در حسابداری', 'Each order booked in accounting') },
+      { value: l('۳ شرکت', '3 providers'), label: l('کارتخوان: سامان کیش، آسان پرداخت، پارسیان', 'Of card readers: Saman Kish, Asan Pardakht, Parsian') },
+      { value: l('۲ حالت', '2 layouts'), label: l('نمایشگر افقی و عمودی', 'Landscape and portrait screens') },
+    ],
+    features: [
+      { icon: 'card', title: l('پرداخت با کارتخوان', 'Card reader payment'), text: l('مبلغ خودکار به دستگاه می‌رود؛ سامان کیش روی دستگاه واقعی آزموده شده است.', 'The amount goes to the reader automatically; Saman Kish has been tested on a real device.') },
+      { icon: 'bolt', title: l('کار بدون شبکه', 'Works offline'), text: l('منو در دسترس می‌ماند و سفارش‌ها بعد از وصل شدن ثبت می‌شوند.', 'The menu stays available and orders are booked once the connection is back.') },
+      { icon: 'filter', title: l('سفارش شخصی', 'Orders made to taste'), text: l('بدون پیاز، خوب پخته شود، همین‌جا یا بیرون‌بر؛ با توضیح برای هر غذا.', 'No onion, well done, eat in or take away, with a note on each item.') },
+      { icon: 'excel', title: l('فاکتور و سند خودکار', 'Automatic invoices'), text: l('فاکتور فروش و سند حسابداری بدون دخالت صندوق‌دار نوشته می‌شود.', 'The sales invoice and accounting document are written without a cashier.') },
+      { icon: 'chart', title: l('گزارش فروش', 'Sales reports'), text: l('فروش هر روز، هر ساعت و هر کالا، با خروجی اکسل از سفارش‌ها.', 'Sales by day, hour and item, with orders exported to Excel.') },
+      { icon: 'pen', title: l('ظاهر قابل تنظیم', 'Adjustable look'), text: l('عکس غذاها، رنگ و گزینه‌ها از پنل عوض می‌شود؛ با حالت شب.', 'Food photos, colours and options change from the panel, with a dark mode.') },
+      { icon: 'box', title: l('نصب با یک کلیک', 'One-click install'), text: l('همهٔ سرویس‌ها با یک نصب‌کنندهٔ ویندوز راه می‌افتند.', 'One Windows installer sets up every service.') },
+    ],
+    screens: [
+      { src: w('kiosk-menu'), caption: l('منو روی نمایشگر افقی', 'The menu on a landscape screen'), device: 'desktop' },
+      { src: w('kiosk-m-menu'), caption: l('منو روی نمایشگر عمودی', 'The menu on a portrait screen'), device: 'phone' },
+      { src: w('kiosk-m-cart'), caption: l('سبد سفارش', 'The order basket'), device: 'phone' },
+      { src: w('kiosk-m-done'), caption: l('پایان پرداخت و شمارهٔ نوبت', 'Payment done, with a queue number'), device: 'phone' },
+      { src: w('kiosk-report'), caption: l('گزارش فروش در پنل (دادهٔ نمونه)', 'Sales report in the panel (sample data)'), device: 'desktop' },
+      { src: w('kiosk-orders'), caption: l('فهرست سفارش‌ها (دادهٔ نمونه)', 'The order list (sample data)'), device: 'desktop' },
+    ],
+    stack: ['Node.js', 'JavaScript', 'SQLite', 'C#', 'SQL Server', l('کارتخوان بانکی', 'Bank card readers')],
+    role: l('طراحی، برنامه‌نویسی کیوسک و پنل، و اتصال به حسابداری و کارتخوان', 'Design, the kiosk and panel, and the accounting and card reader integrations'),
   },
   {
     slug: 'support',
@@ -405,6 +560,55 @@ const projectSrc: Src<Project>[] = [
     role: l('طراحی تجربهٔ کاربری ربات، برنامه‌نویسی کامل، سایت و پنل مدیریت', 'Bot UX design, full development, the website and the admin panel'),
   },
   {
+    slug: 'zistino',
+    name: l('زیستینو', 'Zistino'),
+    client: l('سامانهٔ جمع‌آوری پسماند خشک', 'A dry-waste collection service'),
+    categories: ['panel', 'app'],
+    kind: l('بک‌اند + پنل مدیریت', 'Backend + admin panel'),
+    pitch: l(
+      'بازیافت در خانه: مشتری درخواست می‌دهد، راننده وزن می‌کند و کیف پول همان‌جا شارژ می‌شود.',
+      'Recycling from home: the customer asks for a pickup, the driver weighs it and the wallet is credited on the spot.',
+    ),
+    year: l('۱۴۰۵', '2026'),
+    logo: 'logos/zistino.png',
+    color: '#5E9A1B',
+    tint: '#EEF6E4',
+    cover: { desktop: w('zistino-requests'), phone: w('zistino-m-requests') },
+    summary: l(
+      'زیستینو چرخهٔ کامل جمع‌آوری پسماند خشک را مدیریت می‌کند: از درخواست مشتری و مسیر راننده تا توزین، شارژ کیف پول، فروشگاه، قرعه‌کشی و رسید مرکز بازیافت.',
+      'Zistino manages the whole dry-waste collection cycle, from the customer’s request and the driver’s route to weighing, wallet credit, the shop, the lottery and the recycling centre’s receipts.',
+    ),
+    problem: l(
+      'پروژه از قبل یک بک‌اند، یک پنل و سه اپلیکیشن موبایل داشت، اما چرخهٔ کار کامل نبود و بخش‌هایی مثل رسید مرکز هنوز ساخته نشده بود.',
+      'The project already had a backend, a panel and three mobile apps, but the cycle didn’t run from end to end, and parts such as the centre’s receipts hadn’t been built.',
+    ),
+    solution: l(
+      'بک‌اند Django و پنل React را تحویل گرفتم و کامل کردم: انتخاب خودکار رانندهٔ همان منطقه، قیمت پلکانی بر اساس وزن، حساب دقیق کیف پول، رسید مرکز و ثبت درخواست تلفنی. اپلیکیشن‌های موبایل کار توسعه‌دهندهٔ قبلی است.',
+      'I took over the Django backend and React panel and completed them: automatic choice of the zone’s driver, price tiers by weight, accurate wallet accounting, centre receipts and phone-in requests. The mobile apps are the previous developer’s work.',
+    ),
+    facts: [
+      { value: l('خودکار', 'Automatic'), label: l('انتخاب راننده بر اساس منطقه', 'Driver chosen by zone') },
+      { value: l('پلکانی', 'Tiered'), label: l('قیمت هر کالا بر اساس وزن', 'Pricing by weight for each material') },
+      { value: l('یک پنل', 'One panel'), label: l('برای درخواست، انبار، فروشگاه و قرعه‌کشی', 'For requests, the centre, shop and lottery') },
+    ],
+    features: [
+      { icon: 'calendar', title: l('درخواست جمع‌آوری', 'Pickup requests'), text: l('با انتخاب روز و ساعت؛ درخواست تلفنی را هم اپراتور ثبت می‌کند.', 'With a day and time slot; operators can also enter requests made by phone.') },
+      { icon: 'users', title: l('منطقه و راننده', 'Zones and drivers'), text: l('هر درخواست خودکار به رانندهٔ همان منطقه می‌رسد.', 'Each request goes straight to that zone’s driver.') },
+      { icon: 'wallet', title: l('کیف پول', 'Wallet'), text: l('بعد از توزین، مبلغ بر اساس وزن و نوع پسماند حساب می‌شود.', 'After weighing, the amount is worked out from the weight and type of waste.') },
+      { icon: 'box', title: l('رسید مرکز', 'Centre receipts'), text: l('بار تحویلی راننده با وزن ثبت‌شده مقایسه و کسری مشخص می‌شود.', 'The load a driver hands in is compared with the recorded weight, and shortfalls show up.') },
+      { icon: 'trophy', title: l('قرعه‌کشی و امتیاز', 'Lottery and points'), text: l('برای تشویق مشتری‌ها به بازیافت منظم.', 'To encourage customers to recycle regularly.') },
+      { icon: 'sms', title: l('پیامک', 'SMS'), text: l('کد ورود و خبر هر مرحله برای مشتری و راننده.', 'Sign-in codes and updates for customers and drivers.') },
+    ],
+    screens: [
+      { src: w('zistino-requests'), caption: l('درخواست‌های جمع‌آوری (دادهٔ نمونه)', 'Pickup requests (sample data)'), device: 'desktop' },
+      { src: w('zistino-m-requests'), caption: l('پنل روی گوشی', 'The panel on a phone'), device: 'phone' },
+      { src: w('zistino-receipts'), caption: l('رسید مرکز بازیافت', 'Recycling centre receipts'), device: 'desktop' },
+      { src: w('zistino-prices'), caption: l('کالاها و قیمت‌ها', 'Materials and prices'), device: 'desktop' },
+    ],
+    stack: ['Django', 'Django REST Framework', 'PostgreSQL', 'React', 'TypeScript', 'Ant Design', l('پیامک ایرانی', 'Iranian SMS gateway')],
+    role: l('تکمیل بک‌اند و پنل مدیریت (بدون اپلیکیشن‌های موبایل)', 'Completing the backend and admin panel (not the mobile apps)'),
+  },
+  {
     slug: 'superapp',
     name: l('سوپراپ میلیونر', 'Millionaire Super App'),
     client: l('هلدینگ نرم‌افزاری میلیونر', 'Millionaire software holding'),
@@ -445,6 +649,52 @@ const projectSrc: Src<Project>[] = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'SQLite', 'Docker'],
     role: l('طراحی و برنامه‌نویسی کامل، پنل مدیریت و راه‌اندازی', 'Full design and development, the admin panel and deployment'),
+  },
+  {
+    slug: 'covid',
+    name: l('پیش‌بینی بار بیمارستان در کرونا', 'COVID-19 Hospital Forecasting'),
+    client: l('پژوهش دانشگاهی', 'Academic research'),
+    categories: ['bot'],
+    kind: l('مقالهٔ علمی + کد متن‌باز', 'Published paper + open-source code'),
+    pitch: l(
+      'مدلی عصبی‌فازی که از روی هشت شاخص روزانه، نرخ بستری و مرگ‌ومیر را پیش‌بینی می‌کند؛ منتشرشده در یک ژورنال Springer.',
+      'A neuro-fuzzy model that forecasts hospitalisation and death rates from eight daily indicators, published in a Springer journal.',
+    ),
+    year: l('۱۴۰۴', '2025'),
+    logo: 'logos/covid.svg',
+    color: '#0A6A73',
+    tint: '#E3F3F4',
+    link: { href: 'https://doi.org/10.1007/s41060-025-00813-z', label: 'doi.org/10.1007/s41060-025-00813-z', text: l('خواندن مقاله', 'Read the paper') },
+    cover: { desktop: w('covid-paper') },
+    summary: l(
+      'دو پژوهش دربارهٔ پیش‌بینی نیاز به بیمارستان در همه‌گیری کرونا. اولی در International Journal of Data Science and Analytics منتشر شده و دومی، مقایسهٔ نُه مدل پیش‌بینی، در حال داوری است.',
+      'Two studies on forecasting hospital demand during the COVID-19 pandemic. The first is published in the International Journal of Data Science and Analytics; the second, a comparison of nine forecasting models, is under review.',
+    ),
+    problem: l(
+      'بیمارستان‌ها باید پیش از رسیدن موج بیماری بدانند چقدر تخت و نیرو لازم دارند، اما آب‌وهوا، سفر، واکسن و رفتار مردم هم‌زمان روی نتیجه اثر می‌گذارند.',
+      'Hospitals need to know how many beds and staff they’ll need before a wave arrives, but weather, travel, vaccination and people’s behaviour all affect the outcome at once.',
+    ),
+    solution: l(
+      'یک مدل ANFIS با هشت شاخص روزانه آموزش داده شد و با تحلیل حساسیت مشخص شد مدل به هر شاخص چقدر تکیه دارد. در پژوهش دوم، نُه مدل کلاسیک، درختی و یادگیری عمیق با یک روش یکسان مقایسه شدند.',
+      'An ANFIS model was trained on eight daily indicators, and a sensitivity analysis showed how much it relies on each one. The second study compares nine classical, tree-based and deep-learning models under one shared protocol.',
+    ),
+    facts: [
+      { value: l('۸ شاخص', '8 indicators'), label: l('آب‌وهوا، سفر، واکسن، ابتلا و پروتکل‌ها', 'Weather, travel, vaccination, infection and protocols') },
+      { value: l('۱۰۱۰ روز', '1,010 days'), label: l('دادهٔ ملی (محرمانه)', 'Of national data (confidential)') },
+      { value: l('۹ مدل', '9 models'), label: l('در مقایسهٔ پژوهش دوم', 'Compared in the second study') },
+    ],
+    features: [
+      { icon: 'sparkle', title: l('مدل عصبی‌فازی', 'Neuro-fuzzy model'), text: l('ترکیب شبکهٔ عصبی با قاعده‌های فازی برای پیش‌بینی بستری و مرگ‌ومیر.', 'A neural network combined with fuzzy rules to forecast hospitalisations and deaths.') },
+      { icon: 'filter', title: l('تحلیل حساسیت', 'Sensitivity analysis'), text: l('نشان می‌دهد مدل به هر شاخص چقدر وابسته است، نه اینکه آن شاخص علت بیماری است.', 'Shows how much the model depends on each indicator, not that the indicator is a cause.') },
+      { icon: 'chart', title: l('مقایسهٔ منصفانه', 'A fair comparison'), text: l('همهٔ مدل‌ها با تقسیم زمانی یکسان و بدون نگاه به آینده سنجیده می‌شوند.', 'Every model is tested on the same split in time, with no look-ahead.') },
+      { icon: 'code', title: l('کد متن‌باز', 'Open-source code'), text: l('پیاده‌سازی مستقل با دادهٔ ساختگی در گیتهاب؛ عددهای مقاله از دادهٔ محرمانه آمده‌اند.', 'An independent implementation on GitHub with synthetic data; the paper’s numbers come from the confidential data.') },
+    ],
+    screens: [
+      { src: w('covid-paper'), caption: l('مقالهٔ منتشرشده و ساختار مدل', 'The published paper and the model’s structure'), device: 'desktop' },
+      { src: w('covid-benchmark'), caption: l('نُه مدل پژوهش دوم', 'The nine models in the second study'), device: 'desktop' },
+    ],
+    stack: ['Python', 'PyTorch', 'scikit-learn', 'XGBoost', 'LightGBM', 'statsmodels'],
+    role: l('پژوهشگر و نویسندهٔ اول مقاله', 'Researcher and first author'),
   },
 ];
 

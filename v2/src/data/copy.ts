@@ -64,7 +64,7 @@ export const clients = {
 
 export const work = {
   eyebrow: l('نمونه‌کارها', 'My work'),
-  title: l('پروژه‌هایی که {همین حالا} کار می‌کنند', 'Projects that are {live right now}'),
+  title: l('نگاهی به {کارهای واقعی} من', 'A look at my {real work}'),
   text: l(
     'روی هر پروژه بزنید تا صفحه‌ها، محیط اپلیکیشن و همهٔ امکاناتش را از نزدیک ببینید.',
     'Tap any project for a closer look at its pages, the app itself and everything it can do.',

@@ -161,6 +161,8 @@ export interface Project {
   solution: L;
   results: { value: L; label: L }[];
   link?: string;
+  /** The button's label when the link isn't the live product (a paper, a repository). */
+  linkText?: L;
   /** Two brand colors used for the generated cover art. */
   colors: [string, string];
   /** Optional real cover image, e.g. 'projects/nava.webp' (put the file in /public/projects). */
@@ -207,6 +209,36 @@ export const work = {
       image: 'projects/zehnesabz.jpg',
     },
     {
+      slug: 'dongi',
+      title: l('دنگی', 'Dongi'),
+      category: l('اپلیکیشن تقسیم هزینه‌های گروهی', 'Group expense-splitting app'),
+      year: 2026,
+      client: l('محصول نرم‌افزاری برای اکیپ‌ها و خانواده‌ها', 'A software product for friend groups and families'),
+      role: l('ایده، طراحی و توسعهٔ کامل', 'Idea, design & full development'),
+      kind: 'app',
+      stack: ['PHP', 'SQLite / MySQL', 'JavaScript', 'PWA', 'Web Push', 'PDF'],
+      summary: l(
+        'اپلیکیشنی فارسی برای حساب‌وکتاب هزینه‌های مشترک سفر، خانه و دورهمی؛ هرکس خرجش را ثبت می‌کند و دنگی می‌گوید چه کسی، چقدر و به چه کسی بدهد.',
+        'A Persian app for shared expenses on trips, in shared homes and at get-togethers: everyone logs what they paid, and Dongi says who should pay whom, and how much.',
+      ),
+      challenge: l(
+        'حساب اکیپ روی کاغذ یا در گروه تلگرام گم می‌شد و واریزهای ضربدری تسویه را پیچیده‌تر می‌کرد.',
+        'Group accounts got lost on paper or in a Telegram chat, and criss-crossing transfers made settling up even harder.',
+      ),
+      solution: l(
+        'الگوریتم تسویه با کمترین تعداد واریز، چهار روش تقسیم، شمارهٔ کارت طلبکار کنار هر بدهی، یادآوری پیامکی و خروجی PDF و اکسل.',
+        'A settlement algorithm with the fewest possible transfers, four ways to split, the creditor’s card number next to each debt, SMS reminders, and PDF and Excel exports.',
+      ),
+      results: [
+        { value: l('۲ به‌جای ۶', '2, not 6'), label: l('واریز برای تسویهٔ نمونه', 'Transfers in the sample settlement') },
+        { value: l('۴ روش', '4 ways'), label: l('مساوی، دلخواه، وزنی، آیتمی', 'Equal, custom, weighted, by item') },
+        { value: l('PWA', 'PWA'), label: l('قابل نصب روی گوشی', 'Installable on phones') },
+      ],
+      link: 'https://dongi.softmiliac.com',
+      colors: ['#15756a', '#e9a23b'],
+      image: 'projects/dongi.jpg',
+    },
+    {
       slug: 'dopingshimi',
       title: l('دوپینگ شیمی', 'Doping Shimi'),
       category: l('وب‌سایت و پلتفرم آموزش آنلاین', 'Website & e-learning platform'),
@@ -235,6 +267,66 @@ export const work = {
       link: 'https://dopingshimi.ir',
       colors: ['#22d3ee', '#8b5cf6'],
       image: 'projects/dopingshimi.jpg',
+    },
+    {
+      slug: 'omrantorbat',
+      title: l('عمران تربت', 'Omran Torbat'),
+      category: l('سامانهٔ گزارش‌های شهروندی', 'Citizen reporting system'),
+      year: 2026,
+      client: l('معاونت شهرسازی و عمران شهرداری تربت حیدریه', 'Torbat-e Heydarieh Municipality, Urban Planning and Civil Works'),
+      role: l('طراحی و توسعهٔ کامل', 'End-to-end design & development'),
+      kind: 'web',
+      stack: ['FastAPI', 'PostGIS', 'SQLAlchemy', 'Leaflet', 'Tailwind', 'PWA', 'Docker'],
+      summary: l(
+        'سامانه‌ای برای ثبت و پیگیری مشکلات معابر شهر روی نقشه؛ با عکس، فیلم و صدا، کد پیگیری، پیامک در هر مرحله و نقشهٔ حرارتی برای مدیر.',
+        'A system for reporting and tracking street problems on a map, with photos, video and voice, a tracking code, an SMS at each stage and a heatmap for managers.',
+      ),
+      challenge: l(
+        'گزارش‌های تلفنی نشانی دقیق و عکس نداشتند، یک خرابی چند بار ثبت می‌شد و شهروند از سرنوشت درخواستش بی‌خبر بود.',
+        'Phone reports came without an exact location or a photo, the same damage was logged several times, and citizens never heard what happened next.',
+      ),
+      solution: l(
+        'گردش کار شش‌مرحله‌ای با پنل شهروند، ناظر و مدیر، ادغام گزارش‌های مشابه، محدودهٔ خدمات روی نقشه و نظرسنجی‌ای که در صورت نارضایتی پرونده را دوباره باز می‌کند.',
+        'A six-step workflow with citizen, supervisor and manager portals, merging of similar reports, a service area enforced on the map, and a survey that reopens the case when the citizen isn’t satisfied.',
+      ),
+      results: [
+        { value: l('۶ مرحله', '6 steps'), label: l('از ثبت گزارش تا نظرسنجی', 'From report to survey') },
+        { value: l('۳ پنل', '3 portals'), label: l('شهروند، ناظر و مدیر', 'Citizen, supervisor, manager') },
+        { value: l('۵۰ متر', '50 m'), label: l('شعاع تشخیص گزارش تکراری', 'Radius for spotting duplicates') },
+      ],
+      colors: ['#14532d', '#c8a24a'],
+      image: 'projects/omrantorbat.jpg',
+    },
+    {
+      slug: 'aiassistant',
+      title: l('دستیار هوشمند حسابداری', 'Accounting AI Assistant'),
+      category: l('هوش مصنوعی روی دادهٔ مالی', 'AI over financial data'),
+      year: 2026,
+      client: l('گروه نرم‌افزاری میلیونر', 'Millionaire Software Group'),
+      role: l('طراحی و توسعهٔ دستیار و نسخهٔ متن‌باز', 'Design & development, plus the open-source version'),
+      kind: 'web',
+      stack: ['FastAPI', 'React', 'TypeScript', 'SQL Server', 'LLM', 'Vision LLM', 'pytest'],
+      summary: l(
+        'دستیاری که سؤال‌های مالی را به فارسی می‌گیرد و با جدول و نمودار از روی حسابداری جواب می‌دهد، خلاصهٔ صبحگاهی می‌سازد و فاکتور را از عکس می‌خواند. در حال توسعه است.',
+        'An assistant that takes financial questions in Persian and answers from the books with tables and charts, writes a morning brief and reads invoices from photos. Still in development.',
+      ),
+      challenge: l(
+        'مدل زبانی اگر آزاد باشد می‌تواند عدد بسازد یا کوئری خطرناک بنویسد؛ در حسابداری هیچ‌کدام قابل قبول نیست.',
+        'Left to itself, a language model can make up numbers or write a dangerous query. In accounting, neither is acceptable.',
+      ),
+      solution: l(
+        'مدل از میان عملیات ازپیش‌بررسی‌شده انتخاب می‌کند، SQL آزاد فقط پس از بررسی ساختار و با اتصال خواندنی اجرا می‌شود و هیچ فاکتوری بدون تأیید انسان ثبت نمی‌شود.',
+        'The model picks from reviewed operations, free SQL runs only after a structure check on a read-only connection, and no invoice is booked without a person’s approval.',
+      ),
+      results: [
+        { value: l('۸ ابزار', '8 tools'), label: l('ازپیش‌بررسی‌شده در نسخهٔ متن‌باز', 'Pre-reviewed, in the open-source version') },
+        { value: l('۳۲ سؤال', '32 questions'), label: l('برای سنجش دقت مدل‌ها', 'For measuring model accuracy') },
+        { value: l('فقط خواندنی', 'Read-only'), label: l('اتصال دیتابیس هنگام پرسش', 'Database connection for questions') },
+      ],
+      link: 'https://github.com/RaminOmrani/accounting-llm-assistant',
+      linkText: l('نسخهٔ متن‌باز در گیتهاب', 'Open-source version on GitHub'),
+      colors: ['#1e3a6e', '#e0b04a'],
+      image: 'projects/aiassistant.jpg',
     },
     {
       slug: 'support',
@@ -267,6 +359,35 @@ export const work = {
       image: 'projects/support.jpg',
     },
     {
+      slug: 'kiosk',
+      title: l('کیوسک سفارش غذا', 'Food Ordering Kiosk'),
+      category: l('کیوسک لمسی و پنل مدیریت', 'Touch kiosk & admin panel'),
+      year: 2026,
+      client: l('یک مجموعهٔ فست‌فود', 'A fast-food restaurant'),
+      role: l('طراحی، توسعه و اتصال به حسابداری و کارتخوان', 'Design, development, accounting & card reader integration'),
+      kind: 'web',
+      stack: ['Node.js', 'JavaScript', 'SQLite', 'C#', 'SQL Server'],
+      summary: l(
+        'کیوسک سفارش‌گیری لمسی که به حسابداری میلیونر و کارتخوان بانکی وصل است؛ مشتری سفارش می‌دهد، کارت می‌کشد و شمارهٔ نوبت می‌گیرد.',
+        'A touch ordering kiosk connected to Millionaire accounting and the bank card reader: customers order, pay by card and get a queue number.',
+      ),
+      challenge: l(
+        'سفارشی که پولش پرداخت شده نباید گم شود یا دو بار ثبت شود؛ حتی اگر همان لحظه ارتباط با حسابداری قطع باشد.',
+        'A paid order must never be lost or booked twice, even if the accounting connection is down at that moment.',
+      ),
+      solution: l(
+        'منوی ذخیره‌شده روی کیوسک، صف محلی برای سفارش‌های پرداخت‌شده، ثبت خودکار فاکتور و سند، و پنلی برای سفارش‌ها، عکس‌ها، گزارش فروش و ظاهر کیوسک.',
+        'A menu stored on the kiosk, a local queue for paid orders, automatic invoices and accounting documents, and a panel for orders, photos, sales reports and the kiosk’s look.',
+      ),
+      results: [
+        { value: l('یک بار', 'Once'), label: l('ثبت هر سفارش، بدون تکرار', 'Each order booked, never twice') },
+        { value: l('۳ شرکت', '3 providers'), label: l('کارتخوان پشتیبانی‌شده', 'Of card readers supported') },
+        { value: l('آفلاین', 'Offline'), label: l('منو بدون شبکه هم کار می‌کند', 'The menu works without a network') },
+      ],
+      colors: ['#c81e1e', '#f5a623'],
+      image: 'projects/kiosk.jpg',
+    },
+    {
       slug: 'crm',
       title: l('CRM میلیونر', 'Millionaire CRM'),
       category: l('نرم‌افزار تحت وب (SaaS)', 'SaaS web app'),
@@ -294,6 +415,65 @@ export const work = {
       ],
       colors: ['#cc2630', '#3db59a'],
       image: 'projects/crm.jpg',
+    },
+    {
+      slug: 'forwardbot',
+      title: l('فورواردبات', 'ForwardBot'),
+      category: l('ربات تلگرام و پنل وب', 'Telegram bot & web panel'),
+      year: 2026,
+      client: l('محصول نرم‌افزاری روی تلگرام', 'A software product on Telegram'),
+      role: l('طراحی و توسعهٔ کامل', 'End-to-end design & development'),
+      kind: 'web',
+      stack: ['Python', 'aiogram', 'Telethon', 'SQLAlchemy', 'AI', 'Zarinpal', 'Docker'],
+      summary: l(
+        'ربات اشتراکی تلگرام که پست‌ها را لحظه‌ای بین کانال‌ها منتقل می‌کند، تبلیغات را فیلتر می‌کند، واترمارک می‌زند و متن را با هوش مصنوعی خلاصه، بازنویسی یا ترجمه می‌کند.',
+        'A subscription Telegram bot that moves posts between channels in real time, filters ads, adds watermarks, and summarises, rewrites or translates text with AI.',
+      ),
+      challenge: l(
+        'اگر هر پست به مدل هوش مصنوعی می‌رفت، هزینه از خود اشتراک بیشتر می‌شد.',
+        'If every post went to an AI model, it would cost more than the subscription itself.',
+      ),
+      solution: l(
+        'فیلتر دومرحله‌ای: اول امتیازدهی سریع با کلمات کلیدی و بعد فقط پست‌های مشکوک به هوش مصنوعی می‌رسند؛ فروش اشتراک، کیف پول و دعوت دوستان هم داخل ربات است.',
+        'A two-step filter: a quick keyword score first, and only suspicious posts go on to the AI. Subscriptions, the wallet and referrals all live inside the bot.',
+      ),
+      results: [
+        { value: l('لحظه‌ای', 'Real-time'), label: l('انتقال پست بین کانال‌ها', 'Posts moved between channels') },
+        { value: l('۵ لحن', '5 tones'), label: l('بازنویسی با هوش مصنوعی', 'For AI rewriting') },
+        { value: l('۳ روش', '3 ways'), label: l('پرداخت داخل ربات', 'To pay inside the bot') },
+      ],
+      link: 'https://forwardbot.softmiliac.com',
+      colors: ['#2563eb', '#22d3ee'],
+      image: 'projects/forwardbot.jpg',
+    },
+    {
+      slug: 'zistino',
+      title: l('زیستینو', 'Zistino'),
+      category: l('بک‌اند و پنل جمع‌آوری پسماند خشک', 'Dry-waste collection backend & panel'),
+      year: 2026,
+      client: l('سامانهٔ جمع‌آوری پسماند خشک', 'A dry-waste collection service'),
+      role: l('تکمیل بک‌اند و پنل مدیریت (بدون اپلیکیشن‌های موبایل)', 'Completing the backend & admin panel (not the mobile apps)'),
+      kind: 'web',
+      stack: ['Django', 'DRF', 'PostgreSQL', 'React', 'TypeScript', 'Ant Design'],
+      summary: l(
+        'سامانهٔ جمع‌آوری پسماند خشک از در خانه؛ درخواست مشتری، رانندهٔ منطقه، توزین، شارژ کیف پول، فروشگاه، قرعه‌کشی و رسید مرکز در یک پنل.',
+        'Dry-waste collection from people’s homes: customer requests, zone drivers, weighing, wallet credit, a shop, a lottery and centre receipts in one panel.',
+      ),
+      challenge: l(
+        'پروژه از قبل بک‌اند، پنل و سه اپلیکیشن داشت، اما چرخهٔ کار کامل نبود و بخش‌هایی مثل رسید مرکز ساخته نشده بود.',
+        'The project already had a backend, a panel and three apps, but the cycle didn’t run from end to end and parts such as centre receipts hadn’t been built.',
+      ),
+      solution: l(
+        'بک‌اند و پنل را کامل کردم: انتخاب خودکار راننده، قیمت پلکانی بر اساس وزن، حساب کیف پول، رسید مرکز و ثبت درخواست تلفنی.',
+        'I completed the backend and panel: automatic driver assignment, price tiers by weight, wallet accounting, centre receipts and phone-in requests.',
+      ),
+      results: [
+        { value: l('خودکار', 'Automatic'), label: l('انتخاب راننده بر اساس منطقه', 'Driver chosen by zone') },
+        { value: l('پلکانی', 'Tiered'), label: l('قیمت بر اساس وزن', 'Pricing by weight') },
+        { value: l('یک پنل', 'One panel'), label: l('از درخواست تا رسید مرکز', 'From request to centre receipt') },
+      ],
+      colors: ['#5e9a1b', '#0b5e2e'],
+      image: 'projects/zistino.jpg',
     },
     {
       slug: 'superapp',
@@ -324,6 +504,37 @@ export const work = {
       link: 'https://app.softmiliac.com',
       colors: ['#980000', '#101840'],
       image: 'projects/superapp.jpg',
+    },
+    {
+      slug: 'covid',
+      title: l('پیش‌بینی بار بیمارستان در کرونا', 'COVID-19 Hospital Forecasting'),
+      category: l('پژوهش و مقالهٔ علمی', 'Research & published paper'),
+      year: 2025,
+      client: l('پژوهش دانشگاهی', 'Academic research'),
+      role: l('پژوهشگر و نویسندهٔ اول', 'Researcher & first author'),
+      kind: 'web',
+      stack: ['Python', 'PyTorch', 'scikit-learn', 'XGBoost', 'LightGBM', 'statsmodels'],
+      summary: l(
+        'مدلی عصبی‌فازی که از روی هشت شاخص روزانه، نرخ بستری و مرگ‌ومیر کرونا را پیش‌بینی می‌کند؛ منتشرشده در International Journal of Data Science and Analytics.',
+        'A neuro-fuzzy model that forecasts COVID-19 hospitalisation and death rates from eight daily indicators, published in the International Journal of Data Science and Analytics.',
+      ),
+      challenge: l(
+        'بیمارستان‌ها باید پیش از رسیدن موج بیماری نیازشان را بدانند، اما آب‌وهوا، سفر، واکسن و رفتار مردم هم‌زمان اثر می‌گذارند.',
+        'Hospitals need to know their demand before a wave arrives, but weather, travel, vaccination and behaviour all act at once.',
+      ),
+      solution: l(
+        'مدل ANFIS با تحلیل حساسیت برای سنجش وابستگی مدل به هر شاخص؛ و پژوهش دومی که نُه مدل کلاسیک، درختی و یادگیری عمیق را مقایسه می‌کند و در حال داوری است.',
+        'An ANFIS model with a sensitivity analysis of how much it relies on each indicator, and a second study, under review, that compares nine classical, tree-based and deep-learning models.',
+      ),
+      results: [
+        { value: l('۸ شاخص', '8 indicators'), label: l('روزانه، ورودی مدل', 'Daily inputs to the model') },
+        { value: l('۱۰۱۰ روز', '1,010 days'), label: l('دادهٔ ملی (محرمانه)', 'Of national data (confidential)') },
+        { value: l('۹ مدل', '9 models'), label: l('در مقایسهٔ پژوهش دوم', 'Compared in the second study') },
+      ],
+      link: 'https://doi.org/10.1007/s41060-025-00813-z',
+      linkText: l('خواندن مقاله', 'Read the paper'),
+      colors: ['#0a6a73', '#e9a23b'],
+      image: 'projects/covid.jpg',
     },
   ] satisfies Project[] as Project[],
 };

@@ -91,7 +91,7 @@ export function CaseStudy({ p, onClose, onOpen }: { p: Project; onClose: () => v
           </span>
           {p.link ? (
             <a className="btn btn--glass btn--sm" href={p.link.href} target="_blank" rel="noopener">
-              <span className="hide-sm">{t.live}</span>
+              <span className="hide-sm">{p.link.text ?? t.live}</span>
               <Icon name="external" size={16} />
             </a>
           ) : (

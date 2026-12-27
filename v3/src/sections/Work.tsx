@@ -17,7 +17,7 @@ export function ProjectVisual({ p, big, eager }: { p: Project; big?: boolean; ea
   return (
     <div className={clsx('pv', big && 'pv--big')}>
       <span className="pv-light" aria-hidden="true" />
-      {p.cover.desktop && <Browser src={p.cover.desktop} alt={ui.desktopOf(p.name)} url={p.link?.label} className="pv-browser" eager={eager} />}
+      {p.cover.desktop && <Browser src={p.cover.desktop} alt={ui.desktopOf(p.name)} url={p.link?.text ? undefined : p.link?.label} className="pv-browser" eager={eager} />}
       {p.live === 'telegram' ? (
         <Phone className="pv-phone">
           <BotDemo interactive={false} />
@@ -81,7 +81,7 @@ function useTilt(enabled: boolean) {
   return ref;
 }
 
-function Card({ p, index, onOpen }: { p: Project; index: number; onOpen: (slug: string) => void }) {
+function Card({ p, index, wide, onOpen }: { p: Project; index: number; wide: boolean; onOpen: (slug: string) => void }) {
   const fine = useFinePointer();
   const ref = useTilt(fine);
   const { work } = useCopy();
@@ -90,7 +90,7 @@ function Card({ p, index, onOpen }: { p: Project; index: number; onOpen: (slug: 
   return (
     <motion.article
       layout="position"
-      className={clsx('card', index === 0 && 'card--wide')}
+      className={clsx('card', wide && 'card--wide')}
       data-slug={p.slug}
       style={{ '--brand': p.color, '--tint': p.tint } as CSSProperties}
       initial={{ opacity: 0, transform: 'translateY(24px) scale(0.97)' }}
@@ -112,7 +112,7 @@ function Card({ p, index, onOpen }: { p: Project; index: number; onOpen: (slug: 
           </div>
         </div>
         <p className="card-pitch">{p.pitch}</p>
-        {index === 0 && (
+        {wide && (
           <ul className="card-facts">
             {p.facts.map((f) => (
               <li key={f.label}>
@@ -145,6 +145,9 @@ export function Work({ onOpen }: { onOpen: (slug: string) => void }) {
   const { work, ui } = useCopy();
   const { projects, categories } = useProjects();
   const list = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
+  // the first of all projects gets the full row, and so does a last card that would sit alone
+  const lead = filter === 'all' ? 1 : 0;
+  const wide = (i: number) => i < lead || (i > 0 && i === list.length - 1 && (list.length - lead) % 2 === 1);
   return (
     <section className="section work" id="work">
       <div className="container">
@@ -167,7 +170,7 @@ export function Work({ onOpen }: { onOpen: (slug: string) => void }) {
           <div className="cards">
             <AnimatePresence mode="popLayout" initial={false}>
               {list.map((p, i) => (
-                <Card key={p.slug} p={p} index={filter === 'all' ? i : -1} onOpen={onOpen} />
+                <Card key={p.slug} p={p} index={filter === 'all' ? i : -1} wide={wide(i)} onOpen={onOpen} />
               ))}
             </AnimatePresence>
           </div>

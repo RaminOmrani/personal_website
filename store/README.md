@@ -67,7 +67,7 @@
 > اپلیکیشن رامین عمرانی، برنامه‌نویس فول‌استک و هوش مصنوعی در مشهد. اگر برای کسب‌وکارتان سایت، اپلیکیشن موبایل، نرم‌افزار CRM، پنل مدیریت یا ربات تلگرام می‌خواهید، اینجا کارهای واقعی را می‌بینید و با یک لمس مشاورهٔ رایگان می‌گیرید.
 >
 > در این اپ:
-> • ۷ پروژهٔ واقعی که همین حالا در حال کارند: کلینیک ذهن سبز، دنگی (تقسیم هزینه‌های گروهی)، پنل آموزشی دوپینگ شیمی، CRM و سوپراپ میلیونر، پشتیبانی با دستیار هوش مصنوعی «میلی» و ربات تلگرام فورواردبات
+> • ۱۲ پروژهٔ واقعی: کلینیک ذهن سبز، دنگی (تقسیم هزینه‌های گروهی)، گزارش‌های شهروندی عمران تربت، پنل آموزشی دوپینگ شیمی، کیوسک سفارش غذا، CRM و دستیار هوشمند حسابداری میلیونر، ربات تلگرام فورواردبات و چند کار دیگر
 > • داستان هر پروژه: مشکل مشتری، راه‌حل، تصویرهای واقعی و امکانات
 > • خدمات: طراحی سایت، اپلیکیشن موبایل، CRM و پنل مدیریت، ربات تلگرام و هوش مصنوعی
 > • تماس سریع با واتس‌اپ، تلگرام یا تلفن؛ معمولاً همان روز جواب می‌گیرید
@@ -89,7 +89,7 @@
 
 **Full description:**
 
-> The app of Ramin Omrani, a full-stack and AI developer in Mashhad, Iran. See seven real, running projects (a rehabilitation clinic, a group-expense app, a learning platform, a sales CRM and super app, an AI help desk and a Telegram bot), read the story behind each one, and get a free consultation on WhatsApp, Telegram or by phone in one tap. Persian and English, fast, and it works offline. No sign-up, no ads, no personal data collected.
+> The app of Ramin Omrani, a full-stack and AI developer in Mashhad, Iran. See twelve real projects (a rehabilitation clinic, a group-expense app, a citizen reporting system, a learning platform, a food ordering kiosk, a sales CRM, an accounting AI assistant, a Telegram bot and more), read the story behind each one, and get a free consultation on WhatsApp, Telegram or by phone in one tap. Persian and English, fast, and it works offline. No sign-up, no ads, no personal data collected.
 
 ## ساختن دوبارهٔ تصویرها
 

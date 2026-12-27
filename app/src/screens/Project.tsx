@@ -77,8 +77,8 @@ export function Project({ slug, active }: { slug: string; active: boolean }) {
 
         {p.link && (
           <a className="live-link" href={p.link.href} target="_blank" rel="noopener">
-            <span className="live-dot" aria-hidden="true" />
-            <span>{caseStudy.live}</span>
+            {!p.link.text && <span className="live-dot" aria-hidden="true" />}
+            <span>{p.link.text ?? caseStudy.live}</span>
             <span className="live-url" dir="ltr">
               {p.link.label}
             </span>

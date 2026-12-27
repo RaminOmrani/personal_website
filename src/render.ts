@@ -448,7 +448,7 @@ export function renderCase(p: Project, lang: Lang, nextP: Project, o: RenderOpti
     <ul>${p.results.map((r) => `<li><strong>${esc(t(r.value, lang))}</strong><span>${esc(t(r.label, lang))}</span></li>`).join('')}</ul>
   </section>
   <div class="case-foot">
-    ${p.link ? `<a class="btn btn--primary" href="${esc(p.link)}" target="_blank" rel="noopener"><span class="btn-t">${esc(t(ui.visit, lang))}</span><span class="btn-ic">${icons.arrowOut}</span></a>` : ''}
+    ${p.link ? `<a class="btn btn--primary" href="${esc(p.link)}" target="_blank" rel="noopener"><span class="btn-t">${esc(t(p.linkText ?? ui.visit, lang))}</span><span class="btn-ic">${icons.arrowOut}</span></a>` : ''}
     <button class="case-next" type="button" data-case-next="${nextP.slug}">
       <span>${esc(t(ui.next, lang))}</span><strong>${esc(t(nextP.title, lang))}</strong><span class="btn-ic">${icons.arrow}</span>
     </button>
