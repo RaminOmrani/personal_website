@@ -15,7 +15,7 @@ Last updated: 2026-12-27.
 
 1. **Answer the owner in English and Persian.** Ramin speaks Persian and asked for every answer in both languages, because they are learning English but need Persian to understand fully. Write the English section, then the same content in Persian.
 2. **The new logo is not approved yet.** The proposal (the arch with «ر», see §8) lives only in `brand/`. The sites, the app and the release package use the older logo that is already live. Don't apply the proposal or build on it as final until the owner picks it.
-3. **The release package is safe to deploy** as far as the logo goes: since 2026-12-27 it ships the live logo. Before asking the owner to run `setup-server.sh --update`, check §9 for anything that still waits on them.
+3. **The release package ships the live logo** (since 2026-12-27), so it is safe to deploy. Before asking the owner to run `setup-server.sh --update`, check §9 for anything that still waits on them.
 4. **Approval before applying design changes.** For anything visual (logo, identity, big layout changes), show options or mockups first, then apply only what the owner approves.
 5. **Never ask for SSH passwords, keys or other secrets.** Give the owner exact commands to run on the server; they paste the output back. Never commit secrets.
 6. **Keep the Enamad code on the homepage exactly as issued** (`chooser/index.html`: the `<meta name="enamad">` tag and the trust-seal `<a><img>` in the footer), and keep `chooser/14167236.txt`.
@@ -110,12 +110,7 @@ npm run serve:site                              # serves ./site on http://localh
 - **Site files:** `/var/www/raminomrani.ir`. **Nginx:** `/etc/nginx/sites-available/raminomrani.ir.conf`, enabled as `/etc/nginx/sites-enabled/zz-raminomrani.ir.conf`.
 - **Install/update:** `sudo bash /root/raminomrani-site/setup-server.sh --update`. It downloads the package, replaces the site files (keeping `.well-known/` and `downloads/`), rewrites the Nginx config (HTTPS when a certificate exists; restores the old file if `nginx -t` fails) and reloads Nginx. First install and the other options are in `DEPLOY.md` §4.
 
-**What is live now differs from the repo.** The live site is an older package (commit `55ea562` or earlier), plus these hand-made changes:
-1. `<meta name="enamad" content="14167236" />` added after `<meta charset>` in `/var/www/raminomrani.ir/index.html`.
-2. An empty `/var/www/raminomrani.ir/14167236.txt` (Enamad domain check).
-3. The Enamad trust seal in the homepage footer, added with a small Python edit (backup in `/root/index.html.before-enamad`). Checked from outside on 2026-12-27: the tag and the seal are both live.
-
-Not live yet (in the repo only): the five new projects (and Dongi in v2, Dongi and ForwardBot in v1), the privacy page, `assetlinks.json` and `app-links.json`, store links in the app and chooser, and the Enamad seal in the v1, v2 and v3 footers. All of it arrives with the next `--update`, which also brings the Enamad tag, file and seal, so the hand-made changes above aren't lost.
+**What is live now matches the repo.** The owner ran `--update` on 2026-12-27 and the package from commit `da5bfb7` was checked from outside: the homepage and v1, v2, v3 (fa and en) and the app are the same size as the build, all show the 12 projects, the Enamad tag and seal are there (homepage and version footers), and `/privacy/`, `/.well-known/assetlinks.json`, `/app-links.json` and the redirect from `http://www.` work. There are no hand-made changes on the server any more. For a minute or so during an update, pages can answer 404 while the files are being replaced. The owner's command also saved the previous site as `/root/raminomrani.ir-backup-<date>`.
 
 **Planned:** a second VPS inside Iran (ParsPack irHybrid XSSD-02, Ubuntu 24.04) for Ramin's Iran-facing sites: this portfolio and two client projects, Zehne Sabz (Next.js + API + Prisma + Postgres) and Doping Shimi (Next.js + Prisma + Postgres, videos on Arvan VOD), with up to about 10 more later. Not bought yet. When the owner sends the IP: set up a multi-site server (Nginx, PM2, PostgreSQL, HTTPS, backups, memory limits) and move those sites over. Keep Telegram bots and services that need foreign APIs on the foreign server. GitHub, npm and Docker Hub can be slow or blocked from Iran; plan for mirrors or uploading builds.
 
@@ -138,7 +133,7 @@ When the site moves to another server, only the two A records change.
 | Service | Status |
 | --- | --- |
 | **ImprovMX** (free) | Forwards info@raminomrani.ir to the owner's Gmail; MX and SPF checked from outside. Sending as info@ from Gmail ("Send mail as" with smtp.gmail.com and an app password) was explained but may not be set up. |
-| **Enamad** (enamad.ir, Iran's e-commerce trust seal) | Domain verified (code `14167236`). Trust seal issued: `id=8117770`, `Code=9EiztP6QldcKM73OthDdMisT3J4LgfOk`. In the repo on the homepage and in all version footers; live on the homepage only (§6). |
+| **Enamad** (enamad.ir, Iran's e-commerce trust seal) | Domain verified (code `14167236`). Trust seal issued: `id=8117770`, `Code=9EiztP6QldcKM73OthDdMisT3J4LgfOk`. Live on the homepage and in all version footers. |
 | **Melli Payamak** (SMS reseller) | Gave `payamak.raminomrani.ir`; the owner was adding the CNAME (Cloud must be off). Verify with a DNS lookup. If the panel shows an SSL warning, Melli Payamak has to issue the certificate on their side. |
 | **Cafe Bazaar / Myket / Google Play** | Prep done (privacy page, assetlinks with the `cafebazaar_twa` entry, store texts and images in `store/`). Waiting on the owner to build the Android package in PWABuilder (§9). |
 
@@ -156,12 +151,11 @@ When the site moves to another server, only the two A records change.
 
 ## 9. Open tasks, most urgent first
 
-1. **Full deploy.** Ready: the owner confirmed on 2026-12-27 that every client (Omran Torbat, Millionaire, the kiosk, Zistino) agreed to be shown, and was given the `--update` command. Once they've run it, check the live site (all versions, fa/en, phone and desktop, the Enamad seal, `/privacy/`, `/.well-known/assetlinks.json`) and update §6.
-2. **Logo decision** (§8). It no longer blocks deploying, but the store images in `store/` need the final logo before publishing.
-3. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
-4. **Confirm the `payamak` CNAME** resolves and the panel opens.
-5. **Iran VPS and migration** (§6), once it's bought.
-6. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
+1. **Logo decision** (§8). It no longer blocks deploying, but the store images in `store/` need the final logo before publishing.
+2. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
+3. **Confirm the `payamak` CNAME** resolves and the panel opens.
+4. **Iran VPS and migration** (§6), once it's bought.
+5. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
 
 ---
 
@@ -187,4 +181,4 @@ When the site moves to another server, only the two A records change.
 - **2026-10-01:** logo system proposal (`brand/`), Cafe Bazaar prep (privacy page, assetlinks, store listing). The owner was asked not to deploy until a logo is approved.
 - **2026-10-06 to 10-10:** DNS table in `DEPLOY.md`, Enamad verification and trust seal, info@ mailbox through ImprovMX, Melli Payamak subdomain.
 - **2026-11-08:** this handoff guide and `scripts/serve-site.mjs`.
-- **2026-12-27:** five projects added to every version (Omran Torbat, the accounting AI assistant, the kiosk, Zistino, the COVID-19 research), Dongi added to v2, Dongi and ForwardBot to v1; the release went back to the live logo so it can be deployed.
+- **2026-12-27:** five projects added to every version (Omran Torbat, the accounting AI assistant, the kiosk, Zistino, the COVID-19 research), Dongi added to v2, Dongi and ForwardBot to v1; the release went back to the live logo so it can be deployed. Every client agreed to be shown, and the owner deployed it the same day.
