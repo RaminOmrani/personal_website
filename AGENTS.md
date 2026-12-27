@@ -113,7 +113,7 @@ npm run serve:site                              # serves ./site on http://localh
 **What is live now differs from the repo.** The live site is an older package (commit `55ea562` or earlier), plus these hand-made changes:
 1. `<meta name="enamad" content="14167236" />` added after `<meta charset>` in `/var/www/raminomrani.ir/index.html`.
 2. An empty `/var/www/raminomrani.ir/14167236.txt` (Enamad domain check).
-3. The Enamad trust seal in the homepage footer, added with a small Python edit (backup in `/root/index.html.before-enamad`). The owner was given this command; check with `curl -s https://raminomrani.ir/ | grep -c trustseal.enamad.ir` (prints `1` if it's there).
+3. The Enamad trust seal in the homepage footer, added with a small Python edit (backup in `/root/index.html.before-enamad`). Checked from outside on 2026-12-27: the tag and the seal are both live.
 
 Not live yet (in the repo only): the five new projects (and Dongi in v2, Dongi and ForwardBot in v1), the privacy page, `assetlinks.json` and `app-links.json`, store links in the app and chooser, and the Enamad seal in the v1, v2 and v3 footers. All of it arrives with the next `--update`, which also brings the Enamad tag, file and seal, so the hand-made changes above aren't lost.
 
@@ -156,13 +156,12 @@ When the site moves to another server, only the two A records change.
 
 ## 9. Open tasks, most urgent first
 
-1. **Permission for the new projects.** The v2 and v3 footers say every project is shown with the client's permission. The owner was asked on 2026-12-27 to confirm this for Omran Torbat, the accounting AI assistant (Millionaire), the kiosk and Zistino; remove any that isn't cleared before deploying.
-2. **Full deploy:** once that's confirmed, the owner runs `--update`. Then check the live site (all versions, fa/en, phone and desktop, the Enamad seal, `/privacy/`, `/.well-known/assetlinks.json`).
-3. **Logo decision** (§8). It no longer blocks deploying, but the store images in `store/` need the final logo before publishing.
-4. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
-5. **Confirm the `payamak` CNAME** resolves and the panel opens.
-6. **Iran VPS and migration** (§6), once it's bought.
-7. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
+1. **Full deploy.** Ready: the owner confirmed on 2026-12-27 that every client (Omran Torbat, Millionaire, the kiosk, Zistino) agreed to be shown, and was given the `--update` command. Once they've run it, check the live site (all versions, fa/en, phone and desktop, the Enamad seal, `/privacy/`, `/.well-known/assetlinks.json`) and update §6.
+2. **Logo decision** (§8). It no longer blocks deploying, but the store images in `store/` need the final logo before publishing.
+3. **Android app / Cafe Bazaar** (steps in `store/README.md`): the owner builds the APK in PWABuilder (package `ir.raminomrani.app`, a new signing key), sends the SHA-256 fingerprint → put it in `deploy/android.json` → rebuild and push → deploy. Once the app is published, add the store links (and the APK path if it's hosted under `/downloads/`) to `deploy/android.json`; the chooser and app show them automatically.
+4. **Confirm the `payamak` CNAME** resolves and the panel opens.
+5. **Iran VPS and migration** (§6), once it's bought.
+6. Possibly: set up "Send mail as info@" in Gmail, if the owner wants to reply from that address.
 
 ---
 
